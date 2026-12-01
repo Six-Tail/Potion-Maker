@@ -1,0 +1,735 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="s_main"]
+[ext_resource type="Script" path="res://scripts/ui/craft_page.gd" id="s_craft"]
+[ext_resource type="Script" path="res://scripts/ui/inventory_page.gd" id="s_inv"]
+[ext_resource type="Script" path="res://scripts/ui/settings_page.gd" id="s_settings"]
+[ext_resource type="Script" path="res://scripts/ui/mini_widget.gd" id="s_mini"]
+[ext_resource type="Script" path="res://scripts/ui/item_slot.gd" id="s_slot"]
+[ext_resource type="Script" path="res://scripts/ui/pager.gd" id="s_pager"]
+[ext_resource type="Script" path="res://scripts/ui/rail_tab.gd" id="s_tab"]
+[ext_resource type="Script" path="res://scripts/ui/sprite_strip.gd" id="s_strip"]
+[ext_resource type="Script" path="res://scripts/ui/pill_progress.gd" id="s_pill"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_base.png" id="t_base"]
+[ext_resource type="Texture2D" path="res://assets/ui/button_minimize.png" id="t_min"]
+[ext_resource type="Texture2D" path="res://assets/ui/button_close.png" id="t_close"]
+[ext_resource type="Texture2D" path="res://assets/ui/tab_home.png" id="t_tab1"]
+[ext_resource type="Texture2D" path="res://assets/ui/tab_home_selected.png" id="t_tab1s"]
+[ext_resource type="Texture2D" path="res://assets/ui/tab_inventory.png" id="t_tab2"]
+[ext_resource type="Texture2D" path="res://assets/ui/tab_inventory_selected.png" id="t_tab2s"]
+[ext_resource type="Texture2D" path="res://assets/ui/tab_pet.png" id="t_tab3"]
+[ext_resource type="Texture2D" path="res://assets/ui/tab_pet_selected.png" id="t_tab3s"]
+[ext_resource type="Texture2D" path="res://assets/ui/tab_store.png" id="t_tab4"]
+[ext_resource type="Texture2D" path="res://assets/ui/tab_store_selected.png" id="t_tab4s"]
+[ext_resource type="Texture2D" path="res://assets/ui/tab_settings.png" id="t_tab5"]
+[ext_resource type="Texture2D" path="res://assets/ui/tab_settings_selected.png" id="t_tab5s"]
+[ext_resource type="Texture2D" path="res://assets/ui/gauge_base.png" id="t_gbase"]
+[ext_resource type="Texture2D" path="res://assets/ui/gauge_fill.png" id="t_gfill"]
+[ext_resource type="Texture2D" path="res://assets/ui/photo_frame.png" id="t_photo"]
+[ext_resource type="Texture2D" path="res://assets/ui/deco_clip.png" id="t_clip"]
+[ext_resource type="Texture2D" path="res://assets/ui/status_seal.png" id="t_seal"]
+[ext_resource type="Texture2D" path="res://assets/ui/slot_deco.png" id="t_sdeco"]
+[ext_resource type="Texture2D" path="res://assets/ui/button_craft_enabled.png" id="t_craft_on"]
+[ext_resource type="Texture2D" path="res://assets/ui/button_craft_disabled.png" id="t_craft_off"]
+[ext_resource type="Texture2D" path="res://assets/ui/book_button_bg.png" id="t_bookbg"]
+[ext_resource type="Texture2D" path="res://assets/ui/book_button_icon.png" id="t_book"]
+[ext_resource type="Texture2D" path="res://assets/minimized/cauldron_idle.png" id="t_cauldron"]
+
+[sub_resource type="StyleBoxFlat" id="SB_info"]
+bg_color = Color(0.9608, 0.8784, 0.6941, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6588, 0.5333, 0.4118, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="SB_icon"]
+bg_color = Color(0.9137, 0.7922, 0.6392, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6588, 0.5333, 0.4118, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 2
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="SB_sub"]
+bg_color = Color(0.9804, 0.9255, 0.7961, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9137, 0.7922, 0.6392, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+corner_detail = 1
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="SB_book"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0.9804, 0.9255, 0.7961, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6588, 0.5333, 0.4118, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="SB_restore"]
+bg_color = Color(0.851, 0.851, 0.851, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 2
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="SB_restore_hover"]
+bg_color = Color(0.94, 0.94, 0.94, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 2
+anti_aliasing = false
+
+[sub_resource type="StyleBoxEmpty" id="SB_empty"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("s_main")
+
+[node name="Book" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 542.0
+offset_bottom = 298.0
+mouse_filter = 2
+
+[node name="Base" type="TextureRect" parent="Book"]
+offset_left = 23.0
+offset_top = 1.0
+offset_right = 513.0
+offset_bottom = 293.0
+texture = ExtResource("t_base")
+
+[node name="Pages" type="Control" parent="Book"]
+anchors_preset = 0
+offset_right = 542.0
+offset_bottom = 298.0
+mouse_filter = 2
+
+[node name="CraftPage" type="Control" parent="Book/Pages"]
+anchors_preset = 0
+offset_right = 542.0
+offset_bottom = 298.0
+mouse_filter = 2
+script = ExtResource("s_craft")
+
+[node name="GaugeBase" type="TextureRect" parent="Book/Pages/CraftPage"]
+offset_left = 125.0
+offset_top = 65.0
+offset_right = 226.0
+offset_bottom = 75.0
+tooltip_text = "쉬는중"
+texture = ExtResource("t_gbase")
+
+[node name="GaugeFill" type="NinePatchRect" parent="Book/Pages/CraftPage"]
+offset_left = 127.0
+offset_top = 66.0
+offset_right = 149.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = ExtResource("t_gfill")
+patch_margin_left = 4
+patch_margin_right = 4
+
+[node name="Photo" type="TextureRect" parent="Book/Pages/CraftPage"]
+offset_left = 82.0
+offset_top = 78.0
+offset_right = 236.0
+offset_bottom = 186.0
+mouse_filter = 2
+texture = ExtResource("t_photo")
+
+[node name="PhotoView" type="Control" parent="Book/Pages/CraftPage"]
+clip_contents = true
+anchors_preset = 0
+offset_left = 94.0
+offset_top = 98.0
+offset_right = 218.0
+offset_bottom = 156.0
+rotation = -0.03
+
+[node name="Cauldron" type="TextureRect" parent="Book/Pages/CraftPage/PhotoView"]
+offset_left = 30.0
+offset_top = -4.0
+offset_right = 94.0
+offset_bottom = 60.0
+mouse_filter = 2
+expand_mode = 1
+script = ExtResource("s_strip")
+strip = ExtResource("t_cauldron")
+
+[node name="Clip" type="TextureRect" parent="Book/Pages/CraftPage"]
+offset_left = 200.0
+offset_top = 78.0
+offset_right = 216.0
+offset_bottom = 106.0
+mouse_filter = 2
+texture = ExtResource("t_clip")
+
+[node name="Seal" type="TextureButton" parent="Book/Pages/CraftPage"]
+offset_left = 82.0
+offset_top = 57.0
+offset_right = 122.0
+offset_bottom = 102.0
+focus_mode = 0
+texture_normal = ExtResource("t_seal")
+
+[node name="Label" type="Label" parent="Book/Pages/CraftPage/Seal"]
+offset_left = 1.0
+offset_top = 13.0
+offset_right = 39.0
+offset_bottom = 27.0
+theme_type_variation = &"SealLabel"
+text = "쉬는중"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SlotDeco" type="TextureRect" parent="Book/Pages/CraftPage"]
+offset_left = 118.0
+offset_top = 186.0
+offset_right = 192.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = ExtResource("t_sdeco")
+
+[node name="SelectedSlots" type="Control" parent="Book/Pages/CraftPage"]
+anchors_preset = 0
+offset_left = 112.0
+offset_top = 195.0
+offset_right = 197.0
+offset_bottom = 222.0
+mouse_filter = 2
+
+[node name="Slot0" type="TextureButton" parent="Book/Pages/CraftPage/SelectedSlots"]
+offset_right = 27.0
+offset_bottom = 27.0
+script = ExtResource("s_slot")
+show_add_when_empty = true
+
+[node name="Slot1" type="TextureButton" parent="Book/Pages/CraftPage/SelectedSlots"]
+offset_left = 29.0
+offset_right = 56.0
+offset_bottom = 27.0
+script = ExtResource("s_slot")
+show_add_when_empty = true
+
+[node name="Slot2" type="TextureButton" parent="Book/Pages/CraftPage/SelectedSlots"]
+offset_left = 58.0
+offset_right = 85.0
+offset_bottom = 27.0
+script = ExtResource("s_slot")
+show_add_when_empty = true
+
+[node name="CraftButton" type="TextureButton" parent="Book/Pages/CraftPage"]
+offset_left = 111.0
+offset_top = 226.0
+offset_right = 197.0
+offset_bottom = 245.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+disabled = true
+texture_normal = ExtResource("t_craft_on")
+texture_disabled = ExtResource("t_craft_off")
+
+[node name="Title" type="Label" parent="Book/Pages/CraftPage"]
+offset_left = 343.0
+offset_top = 54.0
+offset_right = 424.0
+offset_bottom = 77.0
+theme_type_variation = &"TitleLabel"
+text = "재료"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MaterialGrid" type="GridContainer" parent="Book/Pages/CraftPage"]
+offset_left = 325.0
+offset_top = 83.0
+offset_right = 442.0
+offset_bottom = 234.0
+mouse_filter = 2
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 4
+columns = 4
+
+[node name="Pager" type="Control" parent="Book/Pages/CraftPage"]
+anchors_preset = 0
+offset_left = 364.0
+offset_top = 239.0
+offset_right = 403.0
+offset_bottom = 248.0
+script = ExtResource("s_pager")
+
+[node name="BookButton" type="TextureButton" parent="Book/Pages/CraftPage"]
+offset_left = 445.0
+offset_top = 227.0
+offset_right = 463.0
+offset_bottom = 245.0
+tooltip_text = "도감 열기 / 닫기"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_bookbg")
+
+[node name="Icon" type="TextureRect" parent="Book/Pages/CraftPage/BookButton"]
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = ExtResource("t_book")
+
+[node name="RecipeBook" type="PanelContainer" parent="Book/Pages/CraftPage"]
+visible = false
+offset_left = 70.0
+offset_top = 42.0
+offset_right = 246.0
+offset_bottom = 256.0
+theme_override_styles/panel = SubResource("SB_book")
+
+[node name="VBox" type="VBoxContainer" parent="Book/Pages/CraftPage/RecipeBook"]
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Book/Pages/CraftPage/RecipeBook/VBox"]
+theme_type_variation = &"TitleLabel"
+text = "도감"
+horizontal_alignment = 1
+
+[node name="List" type="VBoxContainer" parent="Book/Pages/CraftPage/RecipeBook/VBox"]
+theme_override_constants/separation = 3
+
+[node name="InventoryPage" type="Control" parent="Book/Pages"]
+visible = false
+anchors_preset = 0
+offset_right = 542.0
+offset_bottom = 298.0
+mouse_filter = 2
+script = ExtResource("s_inv")
+
+[node name="InfoBox" type="Panel" parent="Book/Pages/InventoryPage"]
+offset_left = 84.0
+offset_top = 59.0
+offset_right = 232.0
+offset_bottom = 143.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_info")
+
+[node name="IconBox" type="Panel" parent="Book/Pages/InventoryPage/InfoBox"]
+offset_left = 6.0
+offset_top = 5.0
+offset_right = 33.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_icon")
+
+[node name="Icon" type="TextureRect" parent="Book/Pages/InventoryPage/InfoBox/IconBox"]
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 24.0
+offset_bottom = 24.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Emoji" type="Label" parent="Book/Pages/InventoryPage/InfoBox/IconBox"]
+offset_right = 27.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Name" type="Label" parent="Book/Pages/InventoryPage/InfoBox"]
+offset_left = 38.0
+offset_top = 4.0
+offset_right = 104.0
+offset_bottom = 17.0
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 9
+text = "아이템을 골라 주세요"
+text_overrun_behavior = 3
+
+[node name="Type" type="Label" parent="Book/Pages/InventoryPage/InfoBox"]
+offset_left = 38.0
+offset_top = 18.0
+offset_right = 100.0
+offset_bottom = 30.0
+theme_type_variation = &"BodyLabel"
+theme_override_font_sizes/font_size = 7
+
+[node name="Stars" type="Label" parent="Book/Pages/InventoryPage/InfoBox"]
+offset_left = 98.0
+offset_top = 4.0
+offset_right = 144.0
+offset_bottom = 15.0
+theme_type_variation = &"BodyLabel"
+theme_override_colors/font_color = Color(0.8, 0.451, 0.1255, 1)
+theme_override_font_sizes/font_size = 7
+horizontal_alignment = 2
+
+[node name="Divider" type="ColorRect" parent="Book/Pages/InventoryPage/InfoBox"]
+offset_left = 4.0
+offset_top = 36.0
+offset_right = 144.0
+offset_bottom = 37.0
+mouse_filter = 2
+color = Color(0.8863, 0.6549, 0.4784, 1)
+
+[node name="Desc" type="Label" parent="Book/Pages/InventoryPage/InfoBox"]
+offset_left = 6.0
+offset_top = 40.0
+offset_right = 142.0
+offset_bottom = 81.0
+theme_type_variation = &"BodyLabel"
+autowrap_mode = 3
+
+[node name="SubBox1" type="Panel" parent="Book/Pages/InventoryPage"]
+offset_left = 84.0
+offset_top = 154.0
+offset_right = 171.0
+offset_bottom = 196.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_sub")
+
+[node name="Head" type="Label" parent="Book/Pages/InventoryPage/SubBox1"]
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 84.0
+offset_bottom = 13.0
+theme_type_variation = &"HeadingLabel"
+text = "📌 용도"
+
+[node name="Body" type="Label" parent="Book/Pages/InventoryPage/SubBox1"]
+offset_left = 5.0
+offset_top = 14.0
+offset_right = 84.0
+offset_bottom = 40.0
+theme_type_variation = &"BodyLabel"
+autowrap_mode = 3
+text_overrun_behavior = 3
+
+[node name="SubBox2" type="Panel" parent="Book/Pages/InventoryPage"]
+offset_left = 173.0
+offset_top = 154.0
+offset_right = 232.0
+offset_bottom = 196.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_sub")
+
+[node name="Head" type="Label" parent="Book/Pages/InventoryPage/SubBox2"]
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 57.0
+offset_bottom = 13.0
+theme_type_variation = &"HeadingLabel"
+text = "📌 보유량"
+
+[node name="Body" type="Label" parent="Book/Pages/InventoryPage/SubBox2"]
+offset_left = 5.0
+offset_top = 14.0
+offset_right = 57.0
+offset_bottom = 40.0
+theme_type_variation = &"BodyLabel"
+theme_override_font_sizes/font_size = 11
+vertical_alignment = 1
+
+[node name="SubBox3" type="Panel" parent="Book/Pages/InventoryPage"]
+offset_left = 84.0
+offset_top = 198.0
+offset_right = 232.0
+offset_bottom = 240.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_sub")
+
+[node name="Head" type="Label" parent="Book/Pages/InventoryPage/SubBox3"]
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 145.0
+offset_bottom = 13.0
+theme_type_variation = &"HeadingLabel"
+text = "📌 획득처"
+
+[node name="Body" type="Label" parent="Book/Pages/InventoryPage/SubBox3"]
+offset_left = 5.0
+offset_top = 14.0
+offset_right = 145.0
+offset_bottom = 40.0
+theme_type_variation = &"BodyLabel"
+autowrap_mode = 3
+text_overrun_behavior = 3
+
+[node name="Title" type="Label" parent="Book/Pages/InventoryPage"]
+offset_left = 324.0
+offset_top = 54.0
+offset_right = 390.0
+offset_bottom = 77.0
+theme_type_variation = &"TitleLabel"
+text = "아이템"
+vertical_alignment = 1
+
+[node name="Categories" type="Control" parent="Book/Pages/InventoryPage"]
+anchors_preset = 0
+offset_left = 393.0
+offset_top = 61.0
+offset_right = 441.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="ItemGrid" type="GridContainer" parent="Book/Pages/InventoryPage"]
+offset_left = 325.0
+offset_top = 83.0
+offset_right = 442.0
+offset_bottom = 234.0
+mouse_filter = 2
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 4
+columns = 4
+
+[node name="Pager" type="Control" parent="Book/Pages/InventoryPage"]
+anchors_preset = 0
+offset_left = 364.0
+offset_top = 239.0
+offset_right = 403.0
+offset_bottom = 248.0
+script = ExtResource("s_pager")
+
+[node name="PetPage" type="Control" parent="Book/Pages"]
+visible = false
+anchors_preset = 0
+offset_right = 542.0
+offset_bottom = 298.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Book/Pages/PetPage"]
+offset_left = 333.0
+offset_top = 54.0
+offset_right = 434.0
+offset_bottom = 77.0
+theme_type_variation = &"TitleLabel"
+text = "소환수"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Note" type="Label" parent="Book/Pages/PetPage"]
+offset_left = 300.0
+offset_top = 130.0
+offset_right = 466.0
+offset_bottom = 170.0
+theme_type_variation = &"BodyLabel"
+theme_override_font_sizes/font_size = 8
+text = "소환수 · 탐험 기능은 준비 중이에요"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="StorePage" type="Control" parent="Book/Pages"]
+visible = false
+anchors_preset = 0
+offset_right = 542.0
+offset_bottom = 298.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Book/Pages/StorePage"]
+offset_left = 333.0
+offset_top = 54.0
+offset_right = 434.0
+offset_bottom = 77.0
+theme_type_variation = &"TitleLabel"
+text = "의뢰"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Note" type="Label" parent="Book/Pages/StorePage"]
+offset_left = 300.0
+offset_top = 130.0
+offset_right = 466.0
+offset_bottom = 170.0
+theme_type_variation = &"BodyLabel"
+theme_override_font_sizes/font_size = 8
+text = "상점 · 의뢰 게시판은 준비 중이에요"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="SettingsPage" type="Control" parent="Book/Pages"]
+visible = false
+anchors_preset = 0
+offset_right = 542.0
+offset_bottom = 298.0
+mouse_filter = 2
+script = ExtResource("s_settings")
+
+[node name="Title" type="Label" parent="Book/Pages/SettingsPage"]
+offset_left = 333.0
+offset_top = 54.0
+offset_right = 434.0
+offset_bottom = 77.0
+theme_type_variation = &"TitleLabel"
+text = "설정"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Options" type="VBoxContainer" parent="Book/Pages/SettingsPage"]
+offset_left = 318.0
+offset_top = 88.0
+offset_right = 450.0
+offset_bottom = 200.0
+theme_override_constants/separation = 6
+
+[node name="AlwaysOnTop" type="CheckBox" parent="Book/Pages/SettingsPage/Options"]
+focus_mode = 0
+theme_override_colors/font_color = Color(0.4196, 0.3294, 0.251, 1)
+theme_override_colors/font_hover_color = Color(0.6588, 0.5333, 0.4118, 1)
+theme_override_colors/font_pressed_color = Color(0.4196, 0.3294, 0.251, 1)
+theme_override_font_sizes/font_size = 8
+text = "항상 위에 표시"
+
+[node name="Tabs" type="Control" parent="Book"]
+anchors_preset = 0
+offset_right = 542.0
+offset_bottom = 298.0
+mouse_filter = 2
+
+[node name="Home" type="TextureButton" parent="Book/Tabs"]
+offset_left = 488.0
+offset_top = 66.0
+offset_right = 515.0
+offset_bottom = 89.0
+tooltip_text = "포션 제작"
+script = ExtResource("s_tab")
+tex_normal = ExtResource("t_tab1")
+tex_selected = ExtResource("t_tab1s")
+page_name = "CraftPage"
+
+[node name="Inventory" type="TextureButton" parent="Book/Tabs"]
+offset_left = 488.0
+offset_top = 92.0
+offset_right = 515.0
+offset_bottom = 115.0
+tooltip_text = "인벤토리"
+script = ExtResource("s_tab")
+tex_normal = ExtResource("t_tab2")
+tex_selected = ExtResource("t_tab2s")
+page_name = "InventoryPage"
+
+[node name="Pet" type="TextureButton" parent="Book/Tabs"]
+offset_left = 488.0
+offset_top = 118.0
+offset_right = 515.0
+offset_bottom = 141.0
+tooltip_text = "소환수"
+script = ExtResource("s_tab")
+tex_normal = ExtResource("t_tab3")
+tex_selected = ExtResource("t_tab3s")
+page_name = "PetPage"
+
+[node name="Store" type="TextureButton" parent="Book/Tabs"]
+offset_left = 488.0
+offset_top = 144.0
+offset_right = 515.0
+offset_bottom = 167.0
+tooltip_text = "상점 / 의뢰"
+script = ExtResource("s_tab")
+tex_normal = ExtResource("t_tab4")
+tex_selected = ExtResource("t_tab4s")
+page_name = "StorePage"
+
+[node name="Settings" type="TextureButton" parent="Book/Tabs"]
+offset_left = 488.0
+offset_top = 170.0
+offset_right = 515.0
+offset_bottom = 193.0
+tooltip_text = "설정"
+script = ExtResource("s_tab")
+tex_normal = ExtResource("t_tab5")
+tex_selected = ExtResource("t_tab5s")
+page_name = "SettingsPage"
+
+[node name="MinimizeButton" type="TextureButton" parent="Book"]
+offset_left = 449.0
+offset_top = 15.0
+offset_right = 465.0
+offset_bottom = 31.0
+tooltip_text = "최소화"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_min")
+
+[node name="CloseButton" type="TextureButton" parent="Book"]
+offset_left = 467.0
+offset_top = 15.0
+offset_right = 483.0
+offset_bottom = 31.0
+tooltip_text = "닫기"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("t_close")
+
+[node name="Mini" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 152.0
+mouse_filter = 2
+script = ExtResource("s_mini")
+
+[node name="StateLabel" type="Label" parent="Mini"]
+offset_left = 1.0
+offset_right = 127.0
+offset_bottom = 13.0
+theme_type_variation = &"MiniLabel"
+text = "쉬는 중.."
+
+[node name="Progress" type="Control" parent="Mini"]
+anchors_preset = 0
+offset_left = 1.0
+offset_top = 15.0
+offset_right = 113.0
+offset_bottom = 22.0
+mouse_filter = 2
+script = ExtResource("s_pill")
+
+[node name="RestoreButton" type="Button" parent="Mini"]
+offset_left = 116.0
+offset_top = 13.0
+offset_right = 127.0
+offset_bottom = 24.0
+tooltip_text = "펼치기"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("SB_restore")
+theme_override_styles/hover = SubResource("SB_restore_hover")
+theme_override_styles/pressed = SubResource("SB_restore")
+theme_override_styles/focus = SubResource("SB_empty")
+
+[node name="Cauldron" type="TextureRect" parent="Mini"]
+offset_top = 24.0
+offset_right = 128.0
+offset_bottom = 152.0
+tooltip_text = "드래그: 이동 / 더블클릭: 펼치기"
+expand_mode = 1
+script = ExtResource("s_strip")
+strip = ExtResource("t_cauldron")
